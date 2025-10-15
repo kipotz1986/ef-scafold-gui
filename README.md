@@ -62,8 +62,8 @@ Before running this app, ensure you have:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/electron-ef-scaffold.git
-   cd electron-ef-scaffold
+   git clone https://github.com/kipotz1986/ef-scaffold-gui.git
+   cd ef-scaffold-gui
    ```
 
 2. **Install dependencies**
