@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EF Scaffold UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-6xl mx-auto p-6">
+        <h1 class="text-2xl font-semibold mb-2">EF Core Scaffold Runner</h1>
+
+        <div class="absolute top-4 right-4">
+            <img id="appIcon" alt="App Icon" class="w-10 h-10 object-contain" />
+        </div>
+
+        <!-- dotnet ef version label -->
+        <div class="flex items-center space-x-2 mt-1">
+            <span id="dotnet-version" class="text-sm text-gray-600">Checking dotnet...</span>
+            <button id="settings-btn" class="text-gray-600 hover:text-black">
+                ⚙️
+            </button>
+        </div>
+
+        <!-- CONNECTION CRUD -->
+        <div class="bg-white shadow rounded-lg p-4 mb-6">
+            <h2 class="font-medium mb-2">Connections</h2>
+            <div class="grid grid-cols-12 gap-3 items-center">
+                <div class="col-span-8">
+                    <select id="connSelect" class="w-full border rounded px-2 py-1"></select>
+                </div>
+                <div class="col-span-2">
+                    <button id="loadConnBtn" class="bg-blue-600 text-white px-3 py-1 rounded w-full">Load</button>
+                </div>
+                <div class="col-span-2">
+                    <button id="delConnBtn" class="bg-red-600 text-white px-3 py-1 rounded w-full">Delete</button>
+                </div>
+                <div class="col-span-3">
+                    <input id="connName" placeholder="Name (key)" class="w-full border rounded px-2 py-1" />
+                </div>
+                <div class="col-span-7">
+                    <input id="connString" placeholder="Connection string" class="w-full border rounded px-2 py-1" />
+                </div>
+                <div class="col-span-2">
+                    <button id="saveConnBtn"
+                        class="bg-green-600 text-white px-3 py-1 rounded w-full">Save/Update</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM ARGUMENTS -->
+        <div class="bg-white shadow rounded-lg p-4 mb-6">
+            <h2 class="font-medium mb-2">Scaffold Parameters</h2>
+
+            <div class="grid grid-cols-12 gap-3">
+                <label class="col-span-2 self-center">Context Dir</label>
+                <div class="col-span-8">
+                    <input id="contextDir" readonly class="w-full border rounded px-2 py-1" />
+                </div>
+                <div class="col-span-2">
+                    <button id="browseContext" class="bg-gray-700 text-white px-3 py-1 rounded w-full">Browse</button>
+                </div>
+
+                <label class="col-span-2 self-center">Output Dir</label>
+                <div class="col-span-8">
+                    <input id="outputDir" readonly class="w-full border rounded px-2 py-1" />
+                </div>
+                <div class="col-span-2">
+                    <button id="browseOutput" class="bg-gray-700 text-white px-3 py-1 rounded w-full">Browse</button>
+                </div>
+
+                <label class="col-span-2 self-center">Project (.csproj)</label>
+                <div class="col-span-8">
+                    <input id="projectPath" readonly class="w-full border rounded px-2 py-1" />
+                </div>
+                <div class="col-span-2">
+                    <button id="browseProject" class="bg-gray-700 text-white px-3 py-1 rounded w-full">Select</button>
+                </div>
+
+                <label class="col-span-2 self-center">Namespace</label>
+                <div class="col-span-10">
+                    <input id="namespace" class="w-full border rounded px-2 py-1"
+                        placeholder="e.g. ACME.WebAPI.Data.Models.SMP" />
+                </div>
+
+                <label class="col-span-2 self-center">Context Namespace</label>
+                <div class="col-span-10">
+                    <input id="contextNamespace" class="w-full border rounded px-2 py-1"
+                        placeholder="e.g. ACME.WebAPI.Data.Context" />
+                </div>
+
+                <label class="col-span-2 self-center">Schema</label>
+                <div class="col-span-10">
+                    <input id="schema" class="w-full border rounded px-2 py-1"
+                        placeholder="db0" />
+                </div>
+
+                <label class="col-span-2 self-center">All Tables</label>
+                <div class="col-span-10 flex items-center">
+                    <input type="checkbox" id="allTables" class="w-5 h-5" />
+                    <span class="ml-2 text-sm text-gray-700">If checked, scaffold <strong>all tables</strong> (disables
+                        Table input)</span>
+                </div>
+
+                <label class="col-span-2 self-center">Table</label>
+                <div class="col-span-10">
+                    <input id="tableName" class="w-full border rounded px-2 py-1" placeholder="ReferensiPLTPLH" />
+                </div>
+
+                <label class="col-span-2 self-center">Force</label>
+                <div class="col-span-10 flex items-center">
+                    <input type="checkbox" id="isForce" class="w-5 h-5" />
+                    <span class="ml-2 text-sm text-gray-700">Add <code>--force</code> to scaffold command</span>
+                </div>
+
+                <div class="col-span-12 flex justify-end gap-3 mt-3">
+                    <button id="previewBtn" class="bg-yellow-500 px-4 py-1 rounded">Preview Command</button>
+                    <button id="runBtn" class="bg-indigo-600 text-white px-4 py-1 rounded">Run Scaffold</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white shadow rounded-lg p-4">
+            <div class="flex gap-3 border-b pb-3">
+                <button data-tab="console"
+                    class="tab-btn bg-indigo-50 px-3 py-1 rounded text-indigo-700">Console</button>
+                <button data-tab="logs" class="tab-btn bg-gray-50 px-3 py-1 rounded text-gray-700">Logs</button>
+            </div>
+
+            <div id="console" class="tab-pane mt-3">
+                <pre id="consoleOutput" class="bg-black text-green-300 p-3 rounded h-64 overflow-y-auto"></pre>
+            </div>
+
+            <div id="logs" class="tab-pane hidden mt-3">
+                <div class="flex justify-between mb-2">
+                    <div></div>
+                    <div class="flex gap-2">
+                        <button id="refreshLogs" class="bg-gray-200 px-3 py-1 rounded">Refresh</button>
+                        <button id="clearConsole" class="bg-gray-200 px-3 py-1 rounded">Clear Console</button>
+                    </div>
+                </div>
+                <div class="overflow-y-auto h-64 border rounded">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-2 text-left">Timestamp</th>
+                                <th class="px-3 py-2 text-left">Status</th>
+                                <th class="px-3 py-2 text-left">Elapsed ms</th>
+                                <th class="px-3 py-2 text-left">Table</th>
+                                <th class="px-3 py-2 text-left">Force</th>
+                                <th class="px-3 py-2 text-left">AllTables</th>
+                                <th class="px-3 py-2 text-left">Conn</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg w-96 shadow">
+            <h2 class="text-lg font-semibold mb-4">Configure dotnet Path</h2>
+            <label class="text-sm text-gray-700">Dotnet Binary Path:</label>
+            <input id="dotnet-path" class="w-full border rounded px-2 py-1 mb-4"
+                placeholder="/usr/local/share/dotnet/dotnet" />
+            <div class="flex justify-between">
+                <button id="auto-detect" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+                    Auto Detect
+                </button>
+                <div class="space-x-2">
+                    <button id="save-config" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+                        Save
+                    </button>
+                    <button id="close-modal" class="bg-gray-400 text-white px-3 py-1 rounded hover:bg-gray-500">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
